@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IndiaKiPehchaan — Documentation for the Undocumented</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;600;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --saffron: #FF6B00;
+  --saffron2: #FF8C33;
+  --saffron3: #FFB366;
+  --green: #138808;
+  --green2: #1DB010;
+  --navy: #0D1033;
+  --navy2: #1A2055;
+  --navy3: #252D6B;
+  --white: #FFFFFF;
+  --off: #F7F8FC;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --text: #0F172A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans',sans-serif;background:var(--off);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+nav{
+  background:rgba(13,16,51,0.92);
+  backdrop-filter:blur(12px);
+  padding:0 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:64px;position:sticky;top:0;z-index:200;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.nav-logo{display:flex;align-items:center;gap:0.6rem;font-family:'Noto Serif',serif;font-size:1.15rem;font-weight:700;color:#fff}
+.nav-logo .accent{color:var(--saffron)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,0.25);animation:livepulse 2s infinite}
+@keyframes livepulse{0%,100%{box-shadow:0 0 0 3px rgba(34,197,94,0.25)}50%{box-shadow:0 0 0 6px rgba(34,197,94,0.08)}}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;transition:color 0.2s}
+.nav-links a:hover{color:#fff}
+@media(max-width:600px){.nav-links{display:none}}
+
+.hero{
+  background: linear-gradient(135deg, var(--navy) 0%, #0F1A60 50%, #0D1033 100%);
+  padding:7rem 1.5rem 5rem;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero-stripe{
+  position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg, var(--saffron) 33.3%, #fff 33.3% 66.6%, var(--green) 66.6%);
+}
+
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.18;pointer-events:none}
+.orb1{width:500px;height:500px;background:var(--saffron);top:-150px;left:-100px}
+.orb2{width:400px;height:400px;background:var(--green);bottom:-100px;right:-80px}
+.orb3{width:300px;height:300px;background:#5B6EE8;top:40%;left:50%;transform:translate(-50%,-50%)}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(255,107,0,0.15);border:1px solid rgba(255,107,0,0.35);
+  color:var(--saffron3);font-size:0.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  padding:0.35rem 1rem;border-radius:20px;margin-bottom:1.8rem;
+}
+.hero h1{
+  font-family:'Noto Serif',serif;
+  font-size:clamp(2.8rem,7vw,5rem);
+  font-weight:700;color:#fff;line-height:1.05;
+  text-shadow:0 4px 40px rgba(0,0,0,0.4);
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(90deg,var(--saffron),var(--saffron3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-devanagari{
+  display:block;font-family:'Noto Serif',serif;font-size:clamp(1rem,2.5vw,1.5rem);
+  font-weight:400;color:rgba(255,255,255,0.38);margin-top:0.6rem;letter-spacing:2px;
+}
+.hero-sub{
+  color:rgba(255,255,255,0.6);font-size:1.05rem;max-width:540px;
+  margin:1.8rem auto 2.8rem;font-weight:300;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  background:linear-gradient(135deg,var(--saffron),#FF4500);
+  color:#fff;font-weight:700;font-size:1rem;
+  padding:0.9rem 2.2rem;border-radius:50px;
+  border:none;cursor:pointer;text-decoration:none;
+  box-shadow:0 8px 32px rgba(255,107,0,0.4);
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(255,107,0,0.55)}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);
+  color:#fff;font-weight:600;font-size:0.9rem;
+  padding:0.9rem 2rem;border-radius:50px;
+  cursor:pointer;text-decoration:none;margin-left:1rem;
+  transition:background 0.2s;
+}
+.btn-secondary:hover{background:rgba(255,255,255,0.15)}
+
+.hero-stats{
+  display:flex;justify-content:center;gap:0;
+  margin-top:4rem;padding-top:2.5rem;
+  border-top:1px solid rgba(255,255,255,0.08);
+  flex-wrap:wrap;
+}
+.hstat{
+  flex:1;min-width:130px;max-width:200px;
+  padding:0 2rem;
+  border-right:1px solid rgba(255,255,255,0.08);
+  text-align:center;
+}
+.hstat:last-child{border-right:none}
+.hstat-num{
+  font-family:'Noto Serif',serif;font-size:2.4rem;font-weight:700;
+  background:linear-gradient(135deg,var(--saffron),var(--saffron3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;
+}
+.hstat-label{color:rgba(255,255,255,0.45);font-size:0.75rem;margin-top:6px;line-height:1.4}
+
+.section{padding:5rem 1.5rem}
+.inner{max-width:900px;margin:0 auto}
+.eyebrow{
+  font-size:0.7rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--saffron);margin-bottom:0.6rem;
+}
+.sec-title{
+  font-family:'Noto Serif',serif;font-size:clamp(1.7rem,4vw,2.4rem);
+  font-weight:700;color:var(--navy);margin-bottom:0.6rem;
+}
+.sec-desc{color:var(--muted);max-width:540px;margin-bottom:2.5rem;font-size:0.95rem}
+
+.demo-wrap{
+  background:#fff;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 20px 60px rgba(13,16,51,0.12),0 4px 16px rgba(13,16,51,0.06);
+  border:1px solid var(--border);
+}
+.demo-topbar{
+  background:var(--navy);
+  padding:0.8rem 1.2rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.td{width:12px;height:12px;border-radius:50%}
+.td.r{background:#FF5F57}.td.y{background:#FFBD2E}.td.g{background:#28C840}
+.demo-url{
+  margin:0 auto;
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);
+  border-radius:6px;padding:3px 12px;
+  color:rgba(255,255,255,0.45);font-size:0.72rem;display:flex;align-items:center;gap:0.4rem;
+}
+.demo-body{padding:1.8rem 1.5rem}
+
+.lang-tabs{display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.lang-tab{
+  padding:0.38rem 1rem;border-radius:20px;
+  border:1.5px solid var(--border);background:#fff;
+  font-size:0.8rem;cursor:pointer;transition:all 0.15s;
+  font-family:'Noto Sans',sans-serif;color:var(--text);
+}
+.lang-tab:hover{border-color:var(--saffron);color:var(--saffron)}
+.lang-tab.active{
+  background:linear-gradient(135deg,var(--saffron),#FF4500);
+  border-color:transparent;color:#fff;font-weight:600;
+  box-shadow:0 4px 12px rgba(255,107,0,0.3);
+}
+
+.chat{
+  background:#F1F5F9;border-radius:14px;
+  padding:1.2rem;min-height:240px;max-height:320px;
+  overflow-y:auto;display:flex;flex-direction:column;gap:0.9rem;
+  margin-bottom:1.2rem;
+  scrollbar-width:thin;scrollbar-color:rgba(0,0,0,0.1) transparent;
+}
+.msg{display:flex;gap:0.6rem;animation:fadeUp 0.35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.msg.user{flex-direction:row-reverse}
+.avatar{
+  width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;flex-shrink:0;
+}
+.avatar.ai{background:linear-gradient(135deg,var(--navy),var(--navy3))}
+.avatar.user{background:linear-gradient(135deg,var(--saffron),#FF4500)}
+.bubble{
+  max-width:75%;padding:0.7rem 1rem;
+  font-size:0.86rem;line-height:1.55;border-radius:14px;
+}
+.msg.ai .bubble{background:#fff;color:var(--text);border-bottom-left-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.msg.user .bubble{background:linear-gradient(135deg,var(--navy),var(--navy3));color:#fff;border-bottom-right-radius:4px}
+
+.input-row{display:flex;gap:0.7rem;align-items:center}
+.scenario-sel{
+  flex:1;padding:0.7rem 1rem;
+  border:1.5px solid var(--border);border-radius:10px;
+  font-family:'Noto Sans',sans-serif;font-size:0.85rem;
+  color:var(--text);background:#fff;outline:none;cursor:pointer;
+  transition:border-color 0.15s,box-shadow 0.15s;
+}
+.scenario-sel:focus{border-color:var(--saffron);box-shadow:0 0 0 3px rgba(255,107,0,0.12)}
+.mic-btn{
+  width:50px;height:50px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--saffron),#FF4500);
+  border:none;cursor:pointer;font-size:1.3rem;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 20px rgba(255,107,0,0.4);
+  transition:transform 0.15s,box-shadow 0.15s;
+}
+.mic-btn:hover{transform:scale(1.08);box-shadow:0 8px 28px rgba(255,107,0,0.55)}
+.mic-btn.active{background:linear-gradient(135deg,#C0392B,#E74C3C);animation:micpulse 1s infinite}
+@keyframes micpulse{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,0.4)}50%{box-shadow:0 0 0 12px rgba(192,57,43,0)}}
+
+.roadmap{
+  margin-top:1.2rem;border-radius:14px;overflow:hidden;
+  border:1.5px solid rgba(19,136,8,0.25);
+  display:none;
+}
+.roadmap.show{display:block;animation:fadeUp 0.4s ease}
+.roadmap-head{
+  background:linear-gradient(135deg,var(--green),#0D6E07);
+  padding:0.8rem 1.2rem;display:flex;align-items:center;gap:0.6rem;
+  color:#fff;font-weight:700;font-size:0.88rem;
+}
+.roadmap-steps{background:#F0FDF4;padding:0.8rem}
+.rstep{
+  display:flex;align-items:flex-start;gap:0.9rem;
+  background:#fff;border-radius:10px;padding:0.75rem 1rem;
+  margin-bottom:0.5rem;border:1px solid rgba(19,136,8,0.1);
+  animation:fadeUp 0.3s ease;
+}
+.rstep:last-child{margin-bottom:0}
+.rnum{
+  width:26px;height:26px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--navy),var(--navy3));
+  color:#fff;font-size:0.72rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.rname{font-weight:700;font-size:0.83rem;color:var(--navy)}
+.rdesc{font-size:0.76rem;color:var(--muted);margin-top:1px}
+
+.typing-dots{display:flex;gap:4px;align-items:center;padding:2px 0}
+.typing-dots span{
+  width:7px;height:7px;border-radius:50%;background:var(--muted);
+  animation:tdot 0.8s infinite;
+}
+.typing-dots span:nth-child(2){animation-delay:0.16s}
+.typing-dots span:nth-child(3){animation-delay:0.32s}
+@keyframes tdot{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+
+.journey-section{
+  background:linear-gradient(135deg,var(--navy) 0%,#0F1A60 100%);
+  padding:5rem 1.5rem;
+}
+.journey-section .sec-title{color:#fff}
+.journey-section .sec-desc{color:rgba(255,255,255,0.55)}
+.journey-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:1px;
+  background:rgba(255,255,255,0.08);border-radius:16px;overflow:hidden;
+  margin-top:2.5rem;
+}
+@media(max-width:700px){.journey-grid{grid-template-columns:repeat(2,1fr)}}
+.jcard{
+  background:rgba(255,255,255,0.04);
+  padding:2rem 1.2rem;text-align:center;
+  transition:background 0.2s;
+}
+.jcard:hover{background:rgba(255,255,255,0.08)}
+.jnum{
+  font-family:'Noto Serif',serif;font-size:2.5rem;font-weight:700;
+  color:rgba(255,107,0,0.2);line-height:1;margin-bottom:0.8rem;
+}
+.jicon{font-size:1.8rem;margin-bottom:0.6rem}
+.jtitle{font-weight:700;font-size:0.88rem;color:#fff;margin-bottom:0.3rem}
+.jquote{color:rgba(255,255,255,0.4);font-size:0.74rem;font-style:italic}
+
+.impact-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1.2rem;margin-top:2.5rem;
+}
+.icard{
+  background:#fff;border-radius:16px;padding:1.8rem 1.4rem;
+  border:1px solid var(--border);
+  position:relative;overflow:hidden;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.icard:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(13,16,51,0.1)}
+.icard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--saffron),var(--saffron3));
+}
+.icard.green::before{background:linear-gradient(90deg,var(--green),var(--green2))}
+.iicon{font-size:2rem;margin-bottom:1rem}
+.ititle{font-weight:700;font-size:0.92rem;color:var(--navy);margin-bottom:0.5rem}
+.idesc{color:var(--muted);font-size:0.82rem;line-height:1.55}
+
+.tech-section{
+  background:linear-gradient(135deg,#FFF8F0,#FFF3E8);
+  border-top:1px solid #FFD9B8;border-bottom:1px solid #FFD9B8;
+  padding:5rem 1.5rem;
+}
+.tech-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:1rem;margin-top:2.5rem;
+}
+.tcard{
+  background:#fff;border:1px solid #FFD9B8;border-radius:14px;
+  padding:1.2rem 1.4rem;display:flex;align-items:center;gap:1rem;
+  transition:transform 0.15s,box-shadow 0.15s;
+}
+.tcard:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(255,107,0,0.12)}
+.ticon{font-size:1.6rem;flex-shrink:0}
+.tlabel{font-weight:700;font-size:0.85rem;color:var(--navy)}
+.tsub{font-size:0.74rem;color:var(--muted);margin-top:2px}
+
+.serve-section{padding:5rem 1.5rem;background:#fff}
+.serve-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1.2rem;margin-top:2.5rem;
+}
+.scard{
+  background:var(--off);border-radius:16px;padding:1.6rem 1.4rem;
+  border:1px solid var(--border);
+  transition:transform 0.2s;
+}
+.scard:hover{transform:translateY(-3px)}
+.scard-icon{font-size:2rem;margin-bottom:0.8rem}
+.scard-title{font-weight:700;font-size:0.9rem;color:var(--navy);margin-bottom:0.4rem}
+.scard-desc{font-size:0.8rem;color:var(--muted);line-height:1.5}
+
+.footer-cta{
+  background:linear-gradient(135deg,var(--navy),#0F1A60);
+  padding:6rem 1.5rem 5rem;text-align:center;position:relative;overflow:hidden;
+}
+.footer-cta .orb1{opacity:0.12;width:400px;height:400px;top:-100px;left:-80px}
+.footer-cta .orb2{opacity:0.1;width:350px;height:350px;bottom:-80px;right:-60px}
+.footer-cta::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,var(--saffron) 33.3%,#fff 33.3% 66.6%,var(--green) 66.6%);
+}
+.footer-cta h2{
+  font-family:'Noto Serif',serif;font-size:clamp(1.8rem,5vw,3rem);
+  color:#fff;margin-bottom:1rem;position:relative;
+}
+.footer-cta p{color:rgba(255,255,255,0.55);max-width:480px;margin:0 auto 2.5rem;position:relative}
+.footer-meta{margin-top:3rem;color:rgba(255,255,255,0.25);font-size:0.72rem;position:relative}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">🇮🇳 IndiaKi<span class="accent">Pehchaan</span></div>
+  <ul class="nav-links">
+    <li><a href="#demo">Demo</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#serve">Who We Serve</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#tech">Tech</a></li>
+  </ul>
+  <div class="live-dot"></div>
+</nav>
+
+<section class="hero">
+  <div class="hero-stripe"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="hero-badge">🏆 Build for Good · AWAAZ 05 · K SAMA Initiative</div>
+  <h1>
+    IndiaKi<em>Pehchaan</em>
+    <span class="hero-devanagari">भारत की पहचान</span>
+  </h1>
+  <p class="hero-sub">Voice-guided document rebuilding for India's 500M+ invisible citizens. Speak your language — no typing, no literacy required.</p>
+  <button class="btn-primary" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">🎙️ Try the Demo</button>
+  <a href="#journey" class="btn-secondary">See How It Works</a>
+
+  <div class="hero-stats">
+    <div class="hstat">
+      <div class="hstat-num">500M+</div>
+      <div class="hstat-label">Indians missing at least one identity document</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-num">10+</div>
+      <div class="hstat-label">Indian languages fully supported</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-num">0</div>
+      <div class="hstat-label">Literacy required to use the app</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-num">₹0</div>
+      <div class="hstat-label">Cost to citizens for guidance</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="demo">
+  <div class="inner">
+    <p class="eyebrow">Interactive Demo</p>
+    <h2 class="sec-title">Speak. Get a Roadmap. Reach Your Office.</h2>
+    <p class="sec-desc">Pick a language and scenario, then hit the mic button to see IndiaKiPehchaan guide a real user through their document journey.</p>
+
+    <div class="demo-wrap">
+      <div class="demo-topbar">
+        <div class="td r"></div><div class="td y"></div><div class="td g"></div>
+        <div class="demo-url">🔒 indiakipehchaan.app · Live Demo</div>
+      </div>
+      <div class="demo-body">
+        <div class="lang-tabs" id="langTabs">
+          <button class="lang-tab active" data-lang="Hindi" onclick="setLang(this)">हिन्दी</button>
+          <button class="lang-tab" data-lang="Marathi" onclick="setLang(this)">मराठी</button>
+          <button class="lang-tab" data-lang="Bengali" onclick="setLang(this)">বাংলা</button>
+          <button class="lang-tab" data-lang="Telugu" onclick="setLang(this)">తెలుగు</button>
+          <button class="lang-tab" data-lang="English" onclick="setLang(this)">English</button>
+        </div>
+
+        <div class="chat" id="chatWin">
+          <div class="msg ai">
+            <div class="avatar ai">🤖</div>
+            <div class="bubble">नमस्ते! मैं IndiaKiPehchaan हूँ। आप कौन सा दस्तावेज़ बनवाना चाहते हैं?<br><br><span style="color:#94A3B8;font-size:0.78em">Hello! I am IndiaKiPehchaan. Which document do you need help with?</span></div>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <select class="scenario-sel" id="scenSel">
+            <option value="">— Choose a user scenario —</option>
+            <option value="noDoc">🗣 "Mera koi bhi document nahi hai" — No documents at all</option>
+            <option value="ration">🗣 "Mujhe ration card chahiye" — Need a ration card</option>
+            <option value="aadhaar">🗣 "Aadhaar card kho gaya" — Lost Aadhaar card</option>
+            <option value="disaster">🗣 "Baadh mein sab kuch doob gaya" — Flood destroyed docs</option>
+            <option value="migrate">🗣 "Nayi jagah aa gaya hoon" — Migrated, no local docs</option>
+          </select>
+          <button class="mic-btn" id="micBtn" onclick="runDemo()">🎙️</button>
+        </div>
+
+        <div class="roadmap" id="roadmapBox">
+          <div class="roadmap-head">✅ Your Personalised Document Roadmap</div>
+          <div class="roadmap-steps" id="roadmapSteps"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="journey-section" id="journey">
+  <div class="inner">
+    <p class="eyebrow">User Journey</p>
+    <h2 class="sec-title">From Zero Documents to System Access</h2>
+    <p class="sec-desc">Five steps. Any Indian language. Zero literacy required.</p>
+    <div class="journey-grid">
+      <div class="jcard"><div class="jnum">01</div><div class="jicon">🎙️</div><div class="jtitle">Speak</div><div class="jquote">"Mujhe ration card chahiye"</div></div>
+      <div class="jcard"><div class="jnum">02</div><div class="jicon">🤔</div><div class="jtitle">Assess</div><div class="jquote">AI asks 3 simple questions</div></div>
+      <div class="jcard"><div class="jnum">03</div><div class="jicon">🗺️</div><div class="jtitle">Roadmap</div><div class="jquote">Personalised document plan</div></div>
+      <div class="jcard"><div class="jnum">04</div><div class="jicon">📍</div><div class="jtitle">Navigate</div><div class="jquote">Nearest office on live map</div></div>
+      <div class="jcard"><div class="jnum">05</div><div class="jicon">🎉</div><div class="jtitle">Got It!</div><div class="jquote">Document + scheme access</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="serve-section" id="serve">
+  <div class="inner">
+    <p class="eyebrow">Who We Serve</p>
+    <h2 class="sec-title">India's Invisible Citizens</h2>
+    <p class="sec-desc">One app built for the people most failed by existing systems.</p>
+    <div class="serve-grid">
+      <div class="scard"><div class="scard-icon">👷</div><div class="scard-title">Migrant Workers</div><div class="scard-desc">Lost docs during relocation; can't prove identity in their new state.</div></div>
+      <div class="scard"><div class="scard-icon">🌊</div><div class="scard-title">Flood & Disaster Victims</div><div class="scard-desc">Documents destroyed; need quick re-issuance pathways.</div></div>
+      <div class="scard"><div class="scard-icon">🌿</div><div class="scard-title">Tribal & Rural Communities</div><div class="scard-desc">Never had documents; no literacy, no internet access.</div></div>
+      <div class="scard"><div class="scard-icon">🏙️</div><div class="scard-title">Urban Homeless</div><div class="scard-desc">No fixed address; trapped in the ID catch-22.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="impact" style="background:var(--off)">
+  <div class="inner">
+    <p class="eyebrow">Social Impact</p>
+    <h2 class="sec-title">Why This Changes Lives</h2>
+    <p class="sec-desc">Real, measurable impact for the most underserved Indians.</p>
+    <div class="impact-grid">
+      <div class="icard"><div class="iicon">🪪</div><div class="ititle">Identity & Dignity</div><div class="idesc">Every person gets a guided path to their legal identity — in their own voice and language.</div></div>
+      <div class="icard green"><div class="iicon">💰</div><div class="ititle">Scheme Access</div><div class="idesc">Unlocks ₹10,000s+ in annual government benefits — ration, MNREGA, PM-Kisan, healthcare.</div></div>
+      <div class="icard"><div class="iicon">📡</div><div class="ititle">Massive Scale</div><div class="idesc">Migrant workers, flood victims, tribal communities — one platform serves all who lack documents.</div></div>
+      <div class="icard green"><div class="iicon">🔊</div><div class="ititle">Zero Literacy Barrier</div><div class="idesc">A completely illiterate person can complete the full process using only their voice.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="tech-section" id="tech">
+  <div class="inner">
+    <p class="eyebrow">Technology</p>
+    <h2 class="sec-title">Built With Purpose</h2>
+    <p class="sec-desc">3G-ready, offline-capable, and designed for the real India — not just urban smartphone users.</p>
+    <div class="tech-grid">
+      <div class="tcard"><div class="ticon">🎙️</div><div><div class="tlabel">Voice Input</div><div class="tsub">Web Speech API / OpenAI Whisper</div></div></div>
+      <div class="tcard"><div class="ticon">🤖</div><div><div class="tlabel">AI Brain</div><div class="tsub">GPT-4o / Gemini Pro</div></div></div>
+      <div class="tcard"><div class="ticon">🗺️</div><div><div class="tlabel">Maps</div><div class="tsub">Google Maps API — nearest offices</div></div></div>
+      <div class="tcard"><div class="ticon">🌐</div><div><div class="tlabel">Languages</div><div class="tsub">10+ Indian languages via translation layer</div></div></div>
+      <div class="tcard"><div class="ticon">📱</div><div><div class="tlabel">Frontend</div><div class="tsub">React Native — basic Android, 3G ready</div></div></div>
+      <div class="tcard"><div class="ticon">📶</div><div><div class="tlabel">Offline Mode</div><div class="tsub">Core flow works with no connectivity</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="footer-cta">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <h2>No one should be invisible.</h2>
+  <p>IndiaKiPehchaan gives every Indian the voice, the roadmap, and the directions to claim their identity.</p>
+  <button class="btn-primary" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">🎙️ Try the Demo</button>
+  <p class="footer-meta">AWAAZ · Documentation for the Undocumented · Build for Good · K SAMA Initiative · June 2026</p>
+</section>
+
+<script>
+let lang = 'Hindi';
+
+const GREETINGS = {
+  Hindi:   "नमस्ते! मैं IndiaKiPehchaan हूँ। आप कौन सा दस्तावेज़ बनवाना चाहते हैं?<br><br><span style='color:#94A3B8;font-size:0.78em'>Hello! I am IndiaKiPehchaan. Which document do you need help with?</span>",
+  Marathi: "नमस्कार! मी IndiaKiPehchaan आहे। तुम्हाला कोणता दस्तऐवज हवा आहे?<br><br><span style='color:#94A3B8;font-size:0.78em'>Hello! I am IndiaKiPehchaan. Which document do you need help with?</span>",
+  Bengali: "নমস্কার! আমি IndiaKiPehchaan। আপনার কোন কাগজপত্র দরকার?<br><br><span style='color:#94A3B8;font-size:0.78em'>Hello! I am IndiaKiPehchaan. Which document do you need help with?</span>",
+  Telugu:  "నమస్కారం! నేను IndiaKiPehchaan. మీకు ఏ పత్రం కావాలి?<br><br><span style='color:#94A3B8;font-size:0.78em'>Hello! I am IndiaKiPehchaan. Which document do you need help with?</span>",
+  English: "Hello! I am IndiaKiPehchaan — your voice-guided document assistant. Which document do you need help with?"
+};
+
+const DATA = {
+  noDoc:{
+    user:{Hindi:"Mera koi bhi document nahi hai, kya karoon?",Marathi:"माझ्याकडे कोणताही दस्तऐवज नाही, काय करू?",Bengali:"আমার কোনো কাগজপত্র নেই, কি করব?",Telugu:"నా దగ్గర ఎలాంటి పత్రాలు లేవు, ఏం చేయాలి?",English:"I have no documents at all, what should I do?"},
+    ai:{Hindi:"Theek hai, ghabraiye mat — main step-by-step aapki madad karoonga.\n\nPehle 3 sawaal:\n1️⃣ Kya koi purana school certificate ya voter ID hai?\n2️⃣ Aap abhi kahan rehte hain?\n3️⃣ Aapki umar kitni hai?\n\nJawab ke baad main aapka personal roadmap tayaar karoonga। 👇",English:"Don't worry — I will help you step by step.\n\nLet me ask you 3 quick questions:\n1️⃣ Do you have any old ID — school certificate, voter card, anything?\n2️⃣ Which district / state are you currently in?\n3️⃣ What is your age?\n\nYour personalised document roadmap will be ready in seconds. 👇"},
+    roadmap:[{name:"BDO Office",desc:"Block Development Office — get identity proof / birth certificate"},{name:"Aadhaar Seva Kendra",desc:"Enrol for Aadhaar with BDO letter"},{name:"Ration Card Office",desc:"Apply for ration card using new Aadhaar"},{name:"Gramin Bank",desc:"Open Jan Dhan account once Aadhaar is ready"}]
+  },
+  ration:{
+    user:{Hindi:"Mujhe ration card chahiye",Marathi:"मला रेशन कार्ड हवे आहे",Bengali:"আমার রেশন কার্ড দরকার",Telugu:"నాకు రేషన్ కార్డు కావాలి",English:"I need a ration card"},
+    ai:{Hindi:"Zaroor! Ration card ke liye aapko chahiye:\n\n✅ Aadhaar card (poore parivaar ka)\n✅ Bank passbook\n✅ Address proof\n\nKya aapke paas Aadhaar hai? Agar nahin, toh pehle Aadhaar banwana hoga — main roadmap mein woh bhi include karoonga।",English:"Of course! For a ration card you will need:\n\n✅ Aadhaar card (all family members)\n✅ Bank passbook\n✅ Address proof\n\nDo you have Aadhaar? If not, we will get that first — your roadmap includes both steps."},
+    roadmap:[{name:"Aadhaar Seva Kendra",desc:"Verify / update Aadhaar for all family members"},{name:"Tehsildar Office",desc:"Apply for ration card with Aadhaar + bank passbook"},{name:"Food & Civil Supplies Dept",desc:"Track application & collect ration card"}]
+  },
+  aadhaar:{
+    user:{Hindi:"Aadhaar card kho gaya hai",Marathi:"आधार कार्ड हरवले आहे",Bengali:"আমার আধার কার্ড হারিয়ে গেছে",Telugu:"నా ఆధార్ కార్డు పోయింది",English:"I have lost my Aadhaar card"},
+    ai:{Hindi:"Koi baat nahi! Lost Aadhaar bahut aasaan hai recover karna:\n\n📲 UIDAI website / mAadhaar app — agar mobile linked hai\n🏢 Ya nearest Aadhaar Seva Kendra jaiye — sirf ₹50 mein duplicate milta hai\n\nMain aapko nearest centre bhi dikhata hoon।",English:"No worries at all! Recovering a lost Aadhaar is easy:\n\n📲 Download from UIDAI website / mAadhaar app if mobile is linked\n🏢 Or visit the nearest Aadhaar Seva Kendra — duplicate costs only ₹50\n\nI'll also find the nearest centre for you."},
+    roadmap:[{name:"UIDAI Self-Service Portal",desc:"Download e-Aadhaar at myaadhaar.uidai.gov.in"},{name:"Aadhaar Seva Kendra",desc:"Get physical duplicate Aadhaar for ₹50"},{name:"Common Service Centre (CSC)",desc:"Update mobile number if not linked to Aadhaar"}]
+  },
+  disaster:{
+    user:{Hindi:"Baadh mein mere sab documents doob gaye",Marathi:"पुरात माझे सर्व कागदपत्र वाहून गेले",Bengali:"বন্যায় আমার সব কাগজপত্র নষ্ট হয়ে গেছে",Telugu:"వరదలో నా అన్ని పత్రాలు పోయాయి",English:"All my documents were destroyed in a flood"},
+    ai:{Hindi:"Bahut bura hua — lekin ghabraiye mat। Disaster victims ke liye SPECIAL fast-track process hai.\n\n🚨 DM (District Magistrate) office mein ek application dein.\nWoh emergency certificate dete hain jo baaki sab ke liye kaam aata hai — Aadhaar, ration card, bank sab.\n\nRoadmap mein sab kuch step-by-step hai। 👇",English:"I'm so sorry. But don't worry — disaster victims have a SPECIAL fast-track process.\n\n🚨 Submit one application to the DM (District Magistrate) office.\nThey issue an emergency certificate that works for all subsequent documents — Aadhaar, ration card, bank, everything.\n\nYour roadmap is ready below. 👇"},
+    roadmap:[{name:"District Collector / DM Office",desc:"Emergency relief certificate for disaster victims"},{name:"Aadhaar Seva Kendra",desc:"Re-enrol using DM emergency certificate"},{name:"Revenue Department",desc:"Restore land records and address proof"},{name:"Tehsildar Office",desc:"Ration card re-issuance on priority basis"}]
+  },
+  migrate:{
+    user:{Hindi:"Main nayi jagah aa gaya hoon, purane documents nahi chal rahe",Marathi:"मी नवीन शहरात आलो आहे, जुने कागदपत्र चालत नाहीत",Bengali:"নতুন জায়গায় এসেছি, পুরনো কাগজপত্র কাজ করছে না",Telugu:"కొత్త చోటికి వచ్చాను, పాత పత్రాలు పని చేయడం లేదు",English:"I moved to a new city and my old documents are not being accepted"},
+    ai:{Hindi:"Migrant workers ke liye yeh bahut common problem hai!\n\nNaye state mein aapko:\n1️⃣ Aadhaar address update karna hoga\n2️⃣ Domicile certificate naye state ka lena hoga\n3️⃣ Phir ration card transfer / naya banwana hoga\n\nSabse pehle local CSC (Common Service Centre) jaiye।",English:"This is very common for migrant workers — don't worry!\n\nIn the new state you need to:\n1️⃣ Update your Aadhaar address\n2️⃣ Get a domicile certificate for the new state\n3️⃣ Then transfer or get a new ration card\n\nFirst step: visit your local Common Service Centre (CSC)."},
+    roadmap:[{name:"Common Service Centre (CSC)",desc:"Update Aadhaar address with new proof"},{name:"Tehsildar / SDM Office",desc:"Apply for domicile certificate in new state"},{name:"Labour Department",desc:"Register as inter-state migrant worker"},{name:"Ration Card Office",desc:"Transfer or issue new ration card"}]
+  }
+};
+
+function setLang(btn){
+  document.querySelectorAll('.lang-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  lang = btn.dataset.lang;
+
+  const c=document.getElementById('chatWin');
+  c.innerHTML=`<div class="msg ai"><div class="avatar ai">🤖</div><div class="bubble">${GREETINGS[lang]}</div></div>`;
+  document.getElementById('roadmapBox').classList.remove('show');
+}
+
+function addMsg(type,text){
+  const c=document.getElementById('chatWin');
+  const d=document.createElement('div');
+  d.className=`msg ${type}`;
+  d.innerHTML=`<div class="avatar ${type}">${type==='ai'?'🤖':'🧑'}</div><div class="bubble">${text.replace(/\n/g,'<br>')}</div>`;
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function showTyping(){
+  const c=document.getElementById('chatWin');
+  const d=document.createElement('div');d.className='msg ai';d.id='typingDiv';
+  d.innerHTML=`<div class="avatar ai">🤖</div><div class="bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function hideTyping(){const t=document.getElementById('typingDiv');if(t)t.remove()}
+
+function showRoadmap(steps){
+  const box=document.getElementById('roadmapBox');
+  const cont=document.getElementById('roadmapSteps');
+  cont.innerHTML='';
+  steps.forEach((s,i)=>{
+    const d=document.createElement('div');d.className='rstep';d.style.animationDelay=`${i*0.1}s`;
+    d.innerHTML=`<div class="rnum">${i+1}</div><div><div class="rname">${s.name}</div><div class="rdesc">${s.desc}</div></div>`;
+    cont.appendChild(d);
+  });
+  box.classList.add('show');
+}
+
+function runDemo(){
+  const key=document.getElementById('scenSel').value;
+  if(!key){
+    const sel=document.getElementById('scenSel');
+    sel.style.borderColor='#E74C3C';sel.style.boxShadow='0 0 0 3px rgba(231,76,60,0.15)';
+    setTimeout(()=>{sel.style.borderColor='';sel.style.boxShadow=''},1200);
+    return;
+  }
+  const sc=DATA[key];
+  const l=sc.user[lang]?lang:'Hindi';
+  document.getElementById('roadmapBox').classList.remove('show');
+  const btn=document.getElementById('micBtn');
+  btn.classList.add('active');btn.textContent='🔴';
+  setTimeout(()=>addMsg('user',sc.user[l]||sc.user.Hindi),500);
+  setTimeout(()=>{btn.classList.remove('active');btn.textContent='🎙️';showTyping()},1200);
+  setTimeout(()=>{hideTyping();addMsg('ai',sc.ai[l]||sc.ai.Hindi)},2800);
+  setTimeout(()=>showRoadmap(sc.roadmap),3700);
+}
+</script>
+</body>
+</html>
